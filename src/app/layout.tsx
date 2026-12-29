@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Libre_Franklin } from "next/font/google";
 import "./globals.css";
 import CookieNotice from "@/components/CookieNotice";
 
-const geist = Geist({
-  variable: "--font-geist",
+const libreFranklin = Libre_Franklin({
+  variable: "--font-libre-franklin",
   subsets: ["latin"],
   display: "swap",
 });
@@ -60,7 +60,7 @@ export default function RootLayout({
   return (
       <html
         lang="en"
-        className={`${geist.variable} scroll-smooth antialiased`}
+        className={`${libreFranklin.variable} scroll-smooth antialiased`}
       >
         <body className="min-h-screen bg-background font-sans text-foreground">
           {children}

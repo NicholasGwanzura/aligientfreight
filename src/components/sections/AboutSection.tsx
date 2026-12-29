@@ -9,8 +9,8 @@ import StatBand from "@/components/StatBand";
 
 const stats = [
   { value: 15, suffix: "+", label: "Countries served" },
-  { value: 500, suffix: "+", label: "Projects delivered" },
-  { value: 98.5, suffix: "%", label: "Customs clearance rate" },
+  { value: 8, suffix: "", label: "Freight and trade services" },
+  { value: 4, suffix: "", label: "Trade corridors" },
   { value: null, suffix: "", label: "Operations center", text: "24/7" },
 ];
 

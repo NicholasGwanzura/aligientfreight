@@ -22,7 +22,7 @@ const corridors: Corridor[] = [
     stats: [
       { label: "Transit time", value: "5 to 7 days" },
       { label: "Border crossings", value: "2" },
-      { label: "Distance", value: "1,800 km" },
+      { label: "Distance", value: "About 2,200 km" },
     ],
     features: ["Real-time tracking", "Pre-clearance", "Dedicated fleet"],
   },
@@ -33,7 +33,7 @@ const corridors: Corridor[] = [
     stats: [
       { label: "Transit time", value: "4 to 6 days" },
       { label: "Border crossings", value: "2" },
-      { label: "Distance", value: "1,200 km" },
+      { label: "Distance", value: "About 1,100 km" },
     ],
     features: ["Port coordination", "Border pre-clearance", "Cold chain capable"],
   },
@@ -43,8 +43,8 @@ const corridors: Corridor[] = [
     route: ["Walvis Bay", "Windhoek", "Gaborone", "Johannesburg"],
     stats: [
       { label: "Transit time", value: "6 to 8 days" },
-      { label: "Border crossings", value: "3" },
-      { label: "Distance", value: "2,100 km" },
+      { label: "Border crossings", value: "2" },
+      { label: "Distance", value: "About 1,800 km" },
     ],
     features: ["Alternative route", "Mining logistics", "Project cargo ready"],
   },

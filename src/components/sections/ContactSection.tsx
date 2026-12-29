@@ -309,6 +309,10 @@ export default function ContactSection() {
             allowFullScreen
           />
         </div>
+        <p className="mt-3 text-sm text-[#526c7e]">
+          The pin marks Trinity Road and may not sit exactly on our gate. Call us
+          for directions when you visit.
+        </p>
       </div>
     </section>
   );

@@ -43,8 +43,8 @@ const cargoCards: CargoCard[] = [
 const industrialStats = [
   { label: "Max load", value: "450", suffix: " Tons" },
   { label: "Lift height", value: "85", suffix: " Meters" },
-  { label: "Projects", value: "200", suffix: "+" },
-  { label: "Safety record", value: "Zero", suffix: " Incidents" },
+  { label: "Specialist cargo types", value: "4", suffix: "" },
+  { label: "Accountable team throughout", value: "1", suffix: "" },
 ];
 
 function CargoRow({ card, index }: { card: CargoCard; index: number }) {

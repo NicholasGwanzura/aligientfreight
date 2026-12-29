@@ -43,7 +43,7 @@ const features = [
   {
     title: "Operational Reliability",
     description:
-      "99.2% on-time performance backed by SLA commitments and real-time visibility.",
+      "Clear schedules, SLA commitments and real-time visibility from collection to delivery.",
   },
 ];
 
