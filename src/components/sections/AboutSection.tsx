@@ -1,70 +1,28 @@
 "use client";
 
 import { motion } from "framer-motion";
+import SectionHeading from "@/components/SectionHeading";
 import Image from "next/image";
 import SectionWrapper from "@/components/SectionWrapper";
 import AnimatedCounter from "@/components/AnimatedCounter";
+import StatBand from "@/components/StatBand";
 
 const stats = [
-  { value: 15, suffix: "+", label: "Countries Served" },
-  { value: 500, suffix: "+", label: "Projects Delivered" },
-  { value: 98.5, suffix: "%", label: "Customs Clearance Rate" },
-  { value: null, suffix: "", label: "Operations Center", text: "24/7" },
-];
-
-const corridorNodes = [
-  { id: "harare", x: 220, y: 150, label: "Harare" },
-  { id: "johannesburg", x: 200, y: 250, label: "Johannesburg" },
-  { id: "durban", x: 260, y: 280, label: "Durban" },
-  { id: "beira", x: 300, y: 180, label: "Beira" },
-  { id: "walvis", x: 80, y: 220, label: "Walvis Bay" },
-];
-
-const corridorRoutes = [
-  { from: "harare", to: "johannesburg" },
-  { from: "harare", to: "beira" },
-  { from: "johannesburg", to: "durban" },
-  { from: "johannesburg", to: "walvis" },
-  { from: "durban", to: "beira" },
-  { from: "walvis", to: "harare" },
+  { value: 15, suffix: "+", label: "Countries served" },
+  { value: 500, suffix: "+", label: "Projects delivered" },
+  { value: 98.5, suffix: "%", label: "Customs clearance rate" },
+  { value: null, suffix: "", label: "Operations center", text: "24/7" },
 ];
 
 export default function AboutSection() {
-  const getNode = (id: string) => corridorNodes.find((n) => n.id === id)!;
-
   return (
-    <SectionWrapper id="about" className="bg-white py-24 lg:py-32">
+    <SectionWrapper id="about" className="bg-white py-16 lg:py-24">
       <div className="max-w-7xl mx-auto px-6">
-        {/* Header */}
-        <div className="mb-16 lg:mb-20">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-neutral-500 uppercase tracking-widest text-sm font-semibold mb-4"
-          >
-            ABOUT AGILENT
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-black max-w-4xl mb-6"
-          >
-            Intelligent Corridor Management for African Trade
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-xl md:text-2xl text-neutral-600 font-medium"
-          >
-            We don&apos;t just move cargo. We engineer trade corridors.
-          </motion.p>
-        </div>
+        <SectionHeading
+          eyebrow="About Agilent"
+          title="Intelligent Corridor Management for African Trade"
+          description="We don't just move cargo. We engineer trade corridors."
+        />
 
         {/* Two Column */}
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
@@ -75,7 +33,7 @@ export default function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="space-y-6 text-neutral-600 text-base md:text-lg leading-relaxed mb-12"
+              className="space-y-6 text-[#526c7e] text-base md:text-lg leading-relaxed mb-12"
             >
               <p>
                 Agilent Freight operates at the intersection of logistics
@@ -97,34 +55,13 @@ export default function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="grid grid-cols-2 md:grid-cols-4 gap-6"
             >
-              {stats.map((stat, index) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
-                >
-                  <div className="border-l-2 border-neutral-200 pl-4">
-                  <div className="text-3xl md:text-4xl font-heading font-bold text-black mb-1">
-                    {stat.text ? (
-                      <span>{stat.text}</span>
-                    ) : (
-                      <AnimatedCounter
-                        end={stat.value!}
-                        suffix={stat.suffix}
-                        duration={2000}
-                      />
-                    )}
-                  </div>
-                  <div className="text-sm text-neutral-500 font-medium uppercase tracking-wide">
-                    {stat.label}
-                  </div>
-                  </div>
-                </motion.div>
-              ))}
+              <StatBand
+                stats={stats.map((stat) => ({
+                  label: stat.label,
+                  value: stat.text ?? <AnimatedCounter end={stat.value!} suffix={stat.suffix} />,
+                }))}
+              />
             </motion.div>
           </div>
 
@@ -134,34 +71,18 @@ export default function AboutSection() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="lg:w-2/5"
+            className="flex flex-col lg:w-2/5"
           >
-            <div className="relative bg-neutral-50 rounded-2xl overflow-hidden shadow-2xl shadow-neutral-200 aspect-[4/5] lg:aspect-auto lg:h-full min-h-[400px]">
+            <div className="relative aspect-[4/5] min-h-[400px] flex-1 overflow-hidden rounded bg-[#F4F8FB] lg:aspect-auto">
               <Image
-                src="/images/cargo_ship_port.png"
+                src="/images/cargo_ship_port.webp"
                 alt="Modern Cargo Ship at Port"
                 fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
               />
-              
-              {/* Subtle gradient overlay to enhance bottom status bar */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-
-              {/* Bottom status bar */}
-              <div className="absolute bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-neutral-200 px-6 py-4 flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                  <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" />
-                    <span className="text-black font-semibold text-xs tracking-wider uppercase">
-                      Port Operations
-                    </span>
-                  </div>
-                </div>
-                <span className="text-neutral-500 text-xs font-medium tracking-wider uppercase">
-                  Active
-                </span>
-              </div>
             </div>
+            <p className="mt-2 text-sm text-[#526c7e]">Port operations</p>
           </motion.div>
         </div>
       </div>

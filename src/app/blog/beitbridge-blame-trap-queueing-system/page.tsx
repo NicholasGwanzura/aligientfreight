@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Clock3 } from "lucide-react";
+import { ArrowLeft, ChevronsRight, Clock3 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import articleData from "@/content/beitbridge-blame-trap.json";
@@ -93,7 +93,7 @@ export default function BeitbridgeBlameTrapArticlePage() {
                     )
                   ) : block.type === "ordered" ? (
                     <ol key={`${section.id}-${index}`} className="mb-8 list-decimal space-y-4 pl-6 marker:font-semibold marker:text-[#2b78b8]">
-                      {block.items.map((item) => <li key={item} className="pl-1">{item}</li>)}
+                      {block.items.map((item) => <li key={item} className="pl-1"><SourceItem text={item} /></li>)}
                     </ol>
                   ) : (
                     <ul key={`${section.id}-${index}`} className="mb-8 list-disc space-y-3 pl-6 marker:text-[#2b78b8]">
@@ -122,7 +122,7 @@ export default function BeitbridgeBlameTrapArticlePage() {
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2b78b8]">Talk to our team</p>
               <p className="mt-3 text-lg font-semibold">Managing freight through Beitbridge?</p>
               <p className="mt-2 text-sm text-[#61788a]">Discuss the route, hand-offs and shipment timing with Agilent Freight.</p>
-              <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#245f8f]">Contact Agilent Freight <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
+              <span className="link-next mt-5">Contact Agilent Freight <ChevronsRight aria-hidden="true" /></span>
             </Link>
           </aside>
         </div>

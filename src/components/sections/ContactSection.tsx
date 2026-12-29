@@ -7,10 +7,13 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  Send,
-  ArrowRight,
-  Package,
 } from "lucide-react";
+import SectionHeading from "@/components/SectionHeading";
+import { ADDRESS, MAP_EMBED, MAP_LINK, SERVICES, WHATSAPP_NUMBER } from "@/lib/contact";
+import { openQuoteOnWhatsApp } from "@/lib/whatsapp";
+
+const fieldClass =
+  "w-full rounded border border-[#B9CAD6] bg-white px-4 py-3 text-base text-foreground placeholder:text-[#5d7688] focus:border-[#2B78B8] focus:outline-none focus:ring-[3px] focus:ring-[#EAF3FA]";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -32,17 +35,6 @@ const itemVariants = {
   },
 };
 
-const services = [
-  "Air Freight",
-  "Ocean Freight",
-  "Road Freight",
-  "Customs Clearance",
-  "Project Cargo",
-  "Cold Chain",
-  "Trade Finance",
-  "Corridor Management",
-];
-
 export default function ContactSection() {
   const [formData, setFormData] = useState({
     name: "",
@@ -61,44 +53,33 @@ export default function ContactSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Form submission logic would go here
-    alert("Thank you for your inquiry. Our team will contact you shortly.");
+    openQuoteOnWhatsApp([
+      ["Name", formData.name],
+      ["Company", formData.company],
+      ["Email", formData.email],
+      ["Phone", formData.phone],
+      ["Service", formData.service],
+      ["Message", formData.message],
+    ]);
   };
 
   return (
     <section id="contact" className="relative bg-white overflow-hidden">
-      {/* Decorative background element */}
-      <div className="absolute top-0 right-0 w-1/2 h-full bg-neutral-50 hidden lg:block" />
-      <div className="absolute top-20 right-20 w-96 h-96 bg-black/5 rounded-full blur-3xl" />
-
-      <div className="relative max-w-7xl mx-auto px-6 py-24 lg:py-32">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+      <div className="relative max-w-7xl mx-auto px-6 py-16 lg:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
           {/* Left column */}
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={containerVariants}
+            className="min-w-0"
           >
-            <motion.span
-              variants={itemVariants}
-              className="inline-block text-neutral-500 text-sm font-semibold tracking-[0.2em] uppercase mb-4"
-            >
-              GET IN TOUCH
-            </motion.span>
-            <motion.h2
-              variants={itemVariants}
-              className="text-4xl md:text-5xl font-heading font-bold text-black leading-tight mb-6"
-            >
-              Let&apos;s Engineer Your Next Shipment
-            </motion.h2>
-            <motion.p
-              variants={itemVariants}
-              className="text-neutral-600 text-lg leading-relaxed mb-10"
-            >
-              Speak with a logistics specialist about your freight requirements,
-              corridor needs, or trade finance inquiries.
-            </motion.p>
+            <SectionHeading
+              eyebrow="Get in touch"
+              title="Let's Engineer Your Next Shipment"
+              description="Speak with a logistics specialist about your freight requirements, corridor needs, or trade finance inquiries."
+            />
 
             {/* Contact details */}
             <motion.div variants={itemVariants} className="space-y-5 mb-10">
@@ -106,35 +87,32 @@ export default function ContactSection() {
                 href="tel:+263789301172"
                 className="flex items-center gap-4 group"
               >
-                <div className="w-12 h-12 bg-neutral-100 rounded-xl flex items-center justify-center group-hover:bg-neutral-200 transition-colors">
-                  <Phone className="w-5 h-5 text-black" />
-                </div>
+                <Phone className="h-[26px] w-[26px] shrink-0 text-[#2B78B8]" strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <p className="text-xs text-neutral-500 uppercase tracking-wider">Phone</p>
-                  <p className="text-black font-semibold group-hover:text-neutral-700 transition-colors">
+                  <p className="text-sm text-[#526c7e]">Phone</p>
+                  <p className="text-foreground font-semibold group-hover:text-[#245F8F] transition-colors">
                     +263 78 930 1172
                   </p>
                 </div>
               </a>
               <a href="tel:+263242313707" className="flex items-center gap-4 group">
-                <div className="w-12 h-12 bg-neutral-100 rounded-xl flex items-center justify-center group-hover:bg-neutral-200 transition-colors">
-                  <Phone className="w-5 h-5 text-black" />
-                </div>
+                <Phone className="h-[26px] w-[26px] shrink-0 text-[#2B78B8]" strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <p className="text-xs text-neutral-500 uppercase tracking-wider">Landline</p>
-                  <p className="text-black font-semibold group-hover:text-neutral-700 transition-colors">+263 24 231 3707</p>
+                  <p className="text-sm text-[#526c7e]">Landline</p>
+                  <p className="text-foreground font-semibold group-hover:text-[#245F8F] transition-colors">+263 24 231 3707</p>
                 </div>
               </a>
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-neutral-100 rounded-xl flex items-center justify-center shrink-0">
-                  <Phone className="w-5 h-5 text-black" />
-                </div>
+                <Phone className="h-[26px] w-[26px] shrink-0 text-[#2B78B8]" strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <p className="text-xs text-neutral-500 uppercase tracking-wider">Additional numbers</p>
+                  <p className="text-sm text-[#526c7e]">Additional numbers</p>
                   <div className="flex flex-col gap-1">
-                    <a href="tel:+263790237002" className="text-black font-semibold hover:text-neutral-700 transition-colors">+263 79 023 7002</a>
-                    <a href="tel:+263790237004" className="text-black font-semibold hover:text-neutral-700 transition-colors">+263 79 023 7004</a>
-                    <a href="tel:+263784779835" className="text-black font-semibold hover:text-neutral-700 transition-colors">+263 78 477 9835</a>
+                    <a href="tel:+263790237002" className="text-foreground font-semibold hover:text-[#245F8F] transition-colors">+263 79 023 7002</a>
+                    <a href="tel:+263790237004" className="text-foreground font-semibold hover:text-[#245F8F] transition-colors">+263 79 023 7004</a>
+                    <a href="tel:+263784779835" className="text-foreground font-semibold hover:text-[#245F8F] transition-colors">+263 78 477 9835</a>
+                    <a href="tel:+2638644041973" className="text-foreground font-semibold hover:text-[#245F8F] transition-colors">+263 8644 041 973</a>
+                    <a href="tel:+2638644041974" className="text-foreground font-semibold hover:text-[#245F8F] transition-colors">+263 8644 041 974</a>
+                    <a href="tel:+2638644041975" className="text-foreground font-semibold hover:text-[#245F8F] transition-colors">+263 8644 041 975</a>
                   </div>
                 </div>
               </div>
@@ -142,35 +120,34 @@ export default function ContactSection() {
                 href="mailto:info@agilentzw.com"
                 className="flex items-center gap-4 group"
               >
-                <div className="w-12 h-12 bg-neutral-100 rounded-xl flex items-center justify-center group-hover:bg-neutral-200 transition-colors">
-                  <Mail className="w-5 h-5 text-black" />
-                </div>
+                <Mail className="h-[26px] w-[26px] shrink-0 text-[#2B78B8]" strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <p className="text-xs text-neutral-500 uppercase tracking-wider">Email</p>
-                  <p className="text-black font-semibold group-hover:text-neutral-700 transition-colors">
+                  <p className="text-sm text-[#526c7e]">Email</p>
+                  <p className="text-foreground font-semibold group-hover:text-[#245F8F] transition-colors">
                     info@agilentzw.com
                   </p>
                 </div>
               </a>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-neutral-100 rounded-xl flex items-center justify-center">
-                  <MapPin className="w-5 h-5 text-black" />
-                </div>
-                <div>
-                  <p className="text-xs text-neutral-500 uppercase tracking-wider">Location</p>
-                  <p className="text-black font-semibold">3 Dale Road Marlborough, Harare, Zimbabwe</p>
-                </div>
-              </div>
               <a
-                href="https://wa.me/263789301172"
+                href={MAP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-4 group"
               >
-                <div className="w-12 h-12 bg-lime rounded-xl flex items-center justify-center group-hover:bg-lime/80 transition-colors">
-                  <MessageCircle className="w-5 h-5 text-white" />
-                </div>
+                <MapPin className="h-[26px] w-[26px] shrink-0 text-[#2B78B8]" strokeWidth={1.5} aria-hidden="true" />
                 <div>
-                  <p className="text-xs text-neutral-500 uppercase tracking-wider">WhatsApp</p>
-                  <p className="text-black font-semibold group-hover:text-lime transition-colors">
+                  <p className="text-sm text-[#526c7e]">Location</p>
+                  <p className="text-foreground font-semibold group-hover:text-[#245F8F] transition-colors">{ADDRESS}</p>
+                </div>
+              </a>
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                className="flex items-center gap-4 group"
+              >
+                <MessageCircle className="h-[26px] w-[26px] shrink-0 text-[#2B78B8]" strokeWidth={1.5} aria-hidden="true" />
+                <div>
+                  <p className="text-sm text-[#526c7e]">WhatsApp</p>
+                  <p className="text-foreground font-semibold group-hover:text-[#245F8F] transition-colors">
                     +263 78 930 1172
                   </p>
                 </div>
@@ -178,18 +155,19 @@ export default function ContactSection() {
             </motion.div>
 
             {/* Quick actions */}
-            <motion.div variants={itemVariants} className="flex flex-wrap gap-3">
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-lime text-lime-foreground font-semibold rounded-lg transition-colors hover:bg-lime/85"
-              >
-                <Send className="w-4 h-4" />
-                Request Quote
+            <motion.div variants={itemVariants} className="btn-pair flex flex-col gap-3 sm:flex-row sm:gap-0">
+              <a href="#contact" className="btn btn-primary">
+                Request a quote
               </a>
-              <button className="inline-flex items-center gap-2 px-6 py-3 border border-neutral-200 hover:border-neutral-400 text-black font-semibold rounded-lg transition-colors bg-white">
-                <Package className="w-4 h-4" />
-                Track Shipment
-              </button>
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Agilent Freight, I would like to track a shipment. My reference is: ")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-tint btn-follow"
+              >
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                Track shipment
+              </a>
             </motion.div>
           </motion.div>
 
@@ -199,83 +177,92 @@ export default function ContactSection() {
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={containerVariants}
-            className="bg-white lg:bg-transparent"
+            className="min-w-0"
           >
             <motion.form
               variants={itemVariants}
               onSubmit={handleSubmit}
-              className="bg-white rounded-2xl shadow-xl shadow-neutral-200/50 p-8 lg:p-10 border border-neutral-200"
+              className="bg-white rounded p-5 sm:p-8 lg:p-10 border border-[#DCE6EC]"
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1.5">
+                  <label htmlFor="contact-name" className="block text-sm font-medium text-foreground mb-1.5">
                     Full Name
                   </label>
                   <input
                     type="text"
+                    id="contact-name"
+                    autoComplete="name"
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border border-neutral-200 rounded-lg focus:outline-none focus:border-neutral-400 focus:ring-2 focus:ring-neutral-200 transition-all text-black placeholder:text-neutral-400 bg-white"
+                    className={fieldClass}
                     placeholder="John Smith"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1.5">
+                  <label htmlFor="contact-company" className="block text-sm font-medium text-foreground mb-1.5">
                     Company
                   </label>
                   <input
                     type="text"
+                    id="contact-company"
+                    autoComplete="organization"
                     name="company"
                     value={formData.company}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-neutral-200 rounded-lg focus:outline-none focus:border-neutral-400 focus:ring-2 focus:ring-neutral-200 transition-all text-black placeholder:text-neutral-400 bg-white"
+                    className={fieldClass}
                     placeholder="Company Ltd"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1.5">
+                  <label htmlFor="contact-email" className="block text-sm font-medium text-foreground mb-1.5">
                     Email
                   </label>
                   <input
                     type="email"
+                    id="contact-email"
+                    autoComplete="email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-3 border border-neutral-200 rounded-lg focus:outline-none focus:border-neutral-400 focus:ring-2 focus:ring-neutral-200 transition-all text-black placeholder:text-neutral-400 bg-white"
+                    className={fieldClass}
                     placeholder="john@company.com"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-black mb-1.5">
+                  <label htmlFor="contact-phone" className="block text-sm font-medium text-foreground mb-1.5">
                     Phone
                   </label>
                   <input
                     type="tel"
+                    id="contact-phone"
+                    autoComplete="tel"
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-neutral-200 rounded-lg focus:outline-none focus:border-neutral-400 focus:ring-2 focus:ring-neutral-200 transition-all text-black placeholder:text-neutral-400 bg-white"
+                    className={fieldClass}
                     placeholder="+263 78 930 1172"
                   />
                 </div>
               </div>
 
               <div className="mb-5">
-                <label className="block text-sm font-medium text-black mb-1.5">
+                <label htmlFor="contact-service" className="block text-sm font-medium text-foreground mb-1.5">
                   Service Required
                 </label>
                 <select
+                  id="contact-service"
                   name="service"
                   value={formData.service}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 border border-neutral-200 rounded-lg focus:outline-none focus:border-neutral-400 focus:ring-2 focus:ring-neutral-200 transition-all text-black bg-white"
+                  className={fieldClass}
                 >
                   <option value="">Select a service</option>
-                  {services.map((s) => (
+                  {SERVICES.map((s) => (
                     <option key={s} value={s}>
                       {s}
                     </option>
@@ -284,30 +271,43 @@ export default function ContactSection() {
               </div>
 
               <div className="mb-6">
-                <label className="block text-sm font-medium text-black mb-1.5">
+                <label htmlFor="contact-message" className="block text-sm font-medium text-foreground mb-1.5">
                   Message
                 </label>
                 <textarea
+                  id="contact-message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   rows={4}
-                  className="w-full px-4 py-3 border border-neutral-200 rounded-lg focus:outline-none focus:border-neutral-400 focus:ring-2 focus:ring-neutral-200 transition-all text-black placeholder:text-neutral-400 resize-none bg-white"
+                  className={`${fieldClass} resize-none`}
                   placeholder="Tell us about your shipment requirements..."
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-4 bg-lime text-lime-foreground font-semibold rounded-lg transition-colors flex items-center justify-center gap-2 hover:bg-lime/85"
+                className="btn btn-primary w-full"
               >
-                Submit Inquiry
-                <ArrowRight className="w-4 h-4" />
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                Send on WhatsApp
               </button>
+              <p className="mt-3 text-center text-sm text-[#526c7e]">
+                WhatsApp opens with your details filled in. Press send there to reach our team.
+              </p>
             </motion.form>
-
-
           </motion.div>
+        </div>
+
+        <div className="mt-16 overflow-hidden rounded border border-[#DCE6EC] bg-[#F4F8FB]">
+          <iframe
+            src={MAP_EMBED}
+            title={`Map showing Agilent Freight at ${ADDRESS}`}
+            className="block h-80 w-full lg:h-[420px]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
         </div>
       </div>
     </section>

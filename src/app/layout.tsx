@@ -28,14 +28,6 @@ export const metadata: Metadata = {
     "Zimbabwe",
     "Africa logistics",
   ],
-  icons: {
-    icon: [
-      { url: "/icon.jpg", type: "image/jpeg" },
-    ],
-    apple: [
-      { url: "/icon.jpg", type: "image/jpeg" },
-    ],
-  },
   openGraph: {
     title: "Agilent Freight | The Corridor Managers",
     description:

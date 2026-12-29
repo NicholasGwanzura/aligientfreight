@@ -59,7 +59,7 @@
   --color-ivory: #F5F5F5;
   --color-white: #FFFFFF;
 
-  /* Agilient Freight brand palette */
+  /* Agilent Freight brand palette */
   --color-navy-700: #1E5F96;
   --color-navy-600: #245F8F;
   --color-lime: #2B78B8;
@@ -212,6 +212,33 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Keep section headings clear of the fixed header */
+section[id] {
+  scroll-margin-top: 4.75rem;
+}
+@media (min-width: 1024px) {
+  section[id] {
+    scroll-margin-top: 6.75rem;
+  }
+}
+
+/* Keyboard focus */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #2b78b8;
+  outline-offset: 2px;
+}
+.on-accent a:focus-visible,
+.on-accent button:focus-visible {
+  outline-color: #ffffff;
+}
+
 /* Selection */
 ::selection {
   background: rgba(43, 120, 184, 0.2);
@@ -258,6 +285,9 @@ html {
   font-weight: 600;
   line-height: 1.4;
 }
+.prose-copy li {
+  overflow-wrap: anywhere;
+}
 .prose-copy p {
   margin: 0 0 1.2rem;
 }
@@ -296,4 +326,101 @@ html {
 @media (max-width: 640px) {
   .prose-copy .article-lede { font-size: 1.12rem; }
   .question-row { grid-template-columns: 1.75rem 1fr; }
+}
+
+/* Buttons: one pointed shape, taken from the double chevron in the logo */
+@property --tip {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 14px;
+}
+
+@layer components {
+  .btn {
+    --tip: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 38px 0 24px; /* 24px + the resting tip, so hover never changes the width */
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+    transition: --tip 200ms ease-out, background-color 200ms ease-out, color 200ms ease-out, filter 200ms ease-out;
+  }
+  .btn:active { filter: brightness(0.93); }
+  .btn-primary { background-color: #2b78b8; color: #fff; }
+  .btn-light { background-color: #fff; color: #245f8f; }
+  .btn-tint { background-color: #d6e7f4; color: #173b5a; }
+
+  @media (hover: hover) {
+    .btn:hover { --tip: 20px; }
+    .btn-primary:hover { background-color: #245f8f; }
+    .btn-light:hover { background-color: #eaf3fa; }
+    .btn-tint:hover { background-color: #c5ddef; }
+    /* Pairs keep their shape so the slanted gap stays even */
+    .btn-pair > .btn:hover { --tip: 14px; }
+  }
+
+  /* Second button of a side-by-side pair: notched to take the first one's point */
+  @media (min-width: 640px) {
+    .btn-follow {
+      margin-left: -8px; /* 6px gap minus the 14px tip */
+      padding-left: 38px;
+      clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%, var(--tip) 50%);
+    }
+  }
+
+  /* Submit cell of the hero quote bar */
+  .btn-cell {
+    min-height: 56px;
+    padding: 0 28px;
+    clip-path: none;
+  }
+  @media (min-width: 768px) {
+    .btn-cell {
+      padding-left: 38px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 14px 50%);
+    }
+  }
+
+  /* Text link with the logo chevron */
+  .link-next {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #245f8f;
+    text-underline-offset: 4px;
+  }
+  .link-next svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    transition: transform 200ms ease-out;
+  }
+  @media (hover: hover) {
+    .link-next:hover,
+    a:hover .link-next { text-decoration-line: underline; }
+    .link-next:hover svg,
+    a:hover .link-next svg { transform: translateX(3px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn,
+    .link-next svg { transition: none; }
+  }
+}
+
+/* clip-path cuts off outside outlines, so buttons draw the focus ring inside */
+.btn.btn:focus-visible {
+  outline: 2px solid #173b5a;
+  outline-offset: -5px;
+}
+.btn.btn-primary:focus-visible {
+  outline-color: #fff;
 }

@@ -3,7 +3,7 @@
   "dek": "The deeper lesson for importers: customs law shapes the transaction long before the goods reach a port of entry.",
   "author": "Tafadzwa Madondo",
   "audience": "For importers, procurement leaders, finance teams and business owners operating in Zimbabwe and the wider region.",
-  "centralIdea": "A customs problem is often treated as a border problem because that is where it becomes visible. Its causes may lie much earlier—in product data, contract terms, valuation assumptions, origin evidence, permit planning or the allocation of responsibility for documents.",
+  "centralIdea": "A customs problem is often treated as a border problem because that is where it becomes visible. Its causes may lie much earlier: in product data, contract terms, valuation assumptions, origin evidence, permit planning or the allocation of responsibility for documents.",
   "sections": [
     {
       "id": "the-container-is-at-the-border-the-decision-was-made-weeks-ago",
@@ -81,7 +81,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Valuation is where a common commercial instinct can lead to misunderstanding. A buyer sees the supplier invoice and assumes that the invoice amount is automatically the customs value. In many ordinary transactions, transaction value is the starting point—but customs valuation is governed by legal conditions and adjustments, not intuition alone."
+          "text": "Valuation is where a common commercial instinct can lead to misunderstanding. A buyer sees the supplier invoice and assumes that the invoice amount is automatically the customs value. In many ordinary transactions, transaction value is the starting point, but customs valuation is governed by legal conditions and adjustments, not intuition alone."
         },
         {
           "type": "paragraph",
@@ -189,7 +189,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The point is not paperwork for its own sake. It is to ensure that purchasing, finance and logistics are working from the same assumptions—and can see which assumptions remain unverified."
+          "text": "The point is not paperwork for its own sake. It is to ensure that purchasing, finance and logistics are working from the same assumptions, and can see which assumptions remain unverified."
         }
       ]
     },
@@ -261,7 +261,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The mature response is neither fear nor overconfidence. It is to understand the legal framework, check the current instruments, retain evidence and resolve material questions early. Where the facts or law are uncertain, say so—and seek the right determination rather than forcing a convenient answer."
+          "text": "The mature response is neither fear nor overconfidence. It is to understand the legal framework, check the current instruments, retain evidence and resolve material questions early. Where the facts or law are uncertain, say so, and seek the right determination rather than forcing a convenient answer."
         },
         {
           "type": "paragraph",
@@ -288,10 +288,10 @@
         {
           "type": "list",
           "items": [
-            "ZIMRA — Customs valuation system: https://www.zimra.co.zw/customs/customs-valuation-system/customs-valuation-system",
-            "ZIMRA — Tariff handbook: https://www.zimra.co.zw/customs/classification-of-goods/tariff-handbook",
-            "ZIMRA — Customs and Excise Act [Chapter 23:02]: https://www.zimra.co.zw/legislation/category/17-acts?download=3976:customs-and-excise-act-chapter-2302",
-            "ZIMRA — Customs valuation manual: https://www.zimra.co.zw/customs/forms?download=1218:customs-valuation-manual"
+            "ZIMRA, Customs valuation system: https://www.zimra.co.zw/customs/customs-valuation-system/customs-valuation-system",
+            "ZIMRA, Tariff handbook: https://www.zimra.co.zw/customs/classification-of-goods/tariff-handbook",
+            "ZIMRA, Customs and Excise Act [Chapter 23:02]: https://www.zimra.co.zw/legislation/category/17-acts?download=3976:customs-and-excise-act-chapter-2302",
+            "ZIMRA, Customs valuation manual: https://www.zimra.co.zw/customs/forms?download=1218:customs-valuation-manual"
           ]
         }
       ]

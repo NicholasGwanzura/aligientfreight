@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { ArrowDown, ArrowLeft, ArrowRight, Check, Clock3 } from "lucide-react";
+import { ArrowDown, ArrowLeft, ChevronsRight, Check, Clock3 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "The Government Is Already in Your Supply Chain | Agilent Freight",
@@ -113,7 +113,7 @@ export default function ImporterAdvisoryPage() {
             </div>
             <div className="border-l border-white/25 py-2 pl-6 lg:justify-self-end lg:max-w-xs">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-200">The idea in one sentence</p>
-              <p className="mt-3 text-lg leading-relaxed text-white/90">A shipment can be cheap to buy, cheap to move—and unexpectedly expensive to import.</p>
+              <p className="mt-3 text-lg leading-relaxed text-white/90">A shipment can be cheap to buy, cheap to move, and unexpectedly expensive to import.</p>
               <p className="mt-3 text-sm leading-relaxed text-white/65">The difference is often decided by classification, customs value, origin evidence, permits, tax treatment and time.</p>
             </div>
           </div>
@@ -121,7 +121,7 @@ export default function ImporterAdvisoryPage() {
 
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-14 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-20 lg:py-20">
           <article className="min-w-0">
-            <div className="mb-12 overflow-hidden rounded-sm border border-[#173b5a]/10 bg-white shadow-sm">
+            <div className="mb-12 overflow-hidden rounded border border-[#173b5a]/10 bg-white">
               <div className="relative aspect-[16/8]">
                 <Image
                   src="/images/importer-advisory.jpg"
@@ -142,7 +142,7 @@ export default function ImporterAdvisoryPage() {
                 <p>Picture a familiar scene. You have negotiated the supplier down, compared transport rates, arranged payment, set a delivery date and told your customer when the goods should be available. The numbers look respectable. The deal looks done.</p>
                 <p>Then the shipment meets the machinery of trade: tariff schedules, customs procedures, documentary requirements, inspections and the practical realities of a border crossing. A question arises over the tariff code. A certificate does not support the origin you expected to claim. A permit has not been arranged. The customs value needs to be examined. Or a document that looked like an administrative detail becomes the reason your cargo waits.</p>
                 <p>The painful part is not merely the extra charge. It is the timing. By the time the problem appears, the purchase has been made, the cargo may already be moving and your options have narrowed. Money is tied up in goods that cannot yet earn money. A production line may be waiting. A customer may be growing impatient. Storage, demurrage, finance costs or emergency sourcing can turn a seemingly sound purchase into a disappointing transaction.</p>
-                <p>This is how a business can lose margin without making one spectacular mistake. It makes several reasonable decisions—each in isolation—and discovers too late that they do not fit together.</p>
+                <p>This is how a business can lose margin without making one spectacular mistake. It makes several reasonable decisions, each in isolation, and discovers too late that they do not fit together.</p>
 
                 <h2>The freight rate is visible. The hidden costs are not.</h2>
                 <p>Most businesses scrutinise the transport quote because it arrives as a neat, comparable number. The less visible costs are harder to compare, so they are often treated as inevitable. But an overlooked risk does not become unavoidable simply because it was not included in the spreadsheet.</p>
@@ -160,9 +160,9 @@ export default function ImporterAdvisoryPage() {
                 </div>
 
                 <h2>The opportunity is to know the rules</h2>
-                <p>Trade agreements, customs procedures and forms of duty relief can create legitimate opportunities—but they are not magic words that make a shipment cheaper. Each has a defined scope, conditions and documentary requirements. The commercial advantage belongs to the importer who identifies a potentially relevant mechanism early, checks eligibility and keeps the evidence in order.</p>
+                <p>Trade agreements, customs procedures and forms of duty relief can create legitimate opportunities, but they are not magic words that make a shipment cheaper. Each has a defined scope, conditions and documentary requirements. The commercial advantage belongs to the importer who identifies a potentially relevant mechanism early, checks eligibility and keeps the evidence in order.</p>
                 <p>For a business importing regularly, this need not become a mountain of paperwork. A disciplined pre-shipment control can be straightforward: record the product description and proposed classification; confirm the origin and supporting documents; list the applicable permits; model expected duties, taxes and other charges; assign responsibility for each document; and flag unresolved questions before the cargo is released to move.</p>
-                <p>The system should be proportionate. A familiar, low-risk repeat shipment may need only a short check. A new product, supplier, route, controlled commodity or shipment relying on preferential treatment deserves a closer look. The point is to recognise which imports could become complicated—and act while there is still time to do something about it.</p>
+                <p>The system should be proportionate. A familiar, low-risk repeat shipment may need only a short check. A new product, supplier, route, controlled commodity or shipment relying on preferential treatment deserves a closer look. The point is to recognise which imports could become complicated, and to act while there is still time to do something about it.</p>
 
                 <h2 id="better-conversation">A better conversation before the cargo moves</h2>
                 <p>This is the kind of thinking Agilent Freight brings to the movement of cargo. Transport is essential, but the movement itself is only one stage in a longer commercial process. A shipment must be described correctly, supported by the right documents, planned around its route and handled with a clear view of the issues that could affect clearance, cost and timing.</p>
@@ -171,23 +171,23 @@ export default function ImporterAdvisoryPage() {
               </section>
             </div>
 
-            <section className="my-14 rounded-sm border border-[#dce6ec] bg-white p-7 sm:p-10">
+            <section className="my-14 rounded border border-[#dce6ec] bg-white p-7 sm:p-10">
               <div className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2b78b8]">Before your next import</div>
               <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#173b5a]">A short review before dispatch can surface the important questions.</h2>
               <p className="mt-4 leading-relaxed text-[#526c7e]">Share the product description, country of origin, supplier invoice or pro-forma invoice, intended route and any tariff code or permit details already available. Agilent Freight can help identify key questions and documentary gaps to resolve, then agree the appropriate scope for any further review.</p>
               <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                 {checklist.map((item) => <li key={item} className="flex gap-3 text-sm leading-relaxed text-[#294c66]"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2b78b8]" />{item}</li>)}
               </ul>
-              <Link href="/#contact" className="mt-8 inline-flex items-center gap-2 bg-[#245f8f] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#173b5a]">
-                Discuss an upcoming shipment <ArrowRight className="h-4 w-4" />
+              <Link href="/#contact" className="btn btn-primary mt-8 w-full sm:w-auto">
+                Discuss an upcoming shipment
               </Link>
             </section>
 
             <section className="border-t border-[#173b5a]/15 pt-10">
               <h2 className="font-heading text-2xl font-semibold tracking-tight">The question that changes the economics</h2>
               <p className="mt-5 text-xl font-medium leading-relaxed text-[#245f8f]">Do not ask only what it costs to move the cargo. Ask what must be true for the cargo to arrive, clear and become saleable at the cost and time you planned.</p>
-              <p className="mt-5 leading-relaxed text-[#526c7e]">That is the difference between buying transport and managing an import. One gives you a rate. The other gives you a clearer view of the transaction—its costs, obligations, uncertainties and the decisions that remain within your control.</p>
-              <p className="mt-4 leading-relaxed text-[#526c7e]">The government is already part of your supply chain. The question is whether its rules enter your calculation before the cargo moves—or after the bill gets bigger.</p>
+              <p className="mt-5 leading-relaxed text-[#526c7e]">That is the difference between buying transport and managing an import. One gives you a rate. The other gives you a clearer view of the transaction: its costs, obligations, uncertainties and the decisions that remain within your control.</p>
+              <p className="mt-4 leading-relaxed text-[#526c7e]">The government is already part of your supply chain. The question is whether its rules enter your calculation before the cargo moves, or after the bill gets bigger.</p>
             </section>
 
             <p className="mt-12 border-t border-[#173b5a]/10 pt-6 text-xs leading-relaxed text-[#718594]">This letter is general trade and logistics information, not a legal, tax or customs ruling. Tariff classifications, rates, reliefs, permits and procedures can change and must be confirmed against current Zimbabwe legislation, applicable instruments and the facts of the specific shipment before reliance.</p>
@@ -210,13 +210,13 @@ export default function ImporterAdvisoryPage() {
                 <li><a className="transition hover:text-[#245f8f]" href="#six-questions">Six questions for importers</a></li>
                 <li><a className="transition hover:text-[#245f8f]" href="#better-conversation">Plan before cargo moves</a></li>
               </ul>
-              <a href="#" className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#245f8f]"><ArrowDown className="h-4 w-4" /> Back to top</a>
+              <a href="#top" className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#245f8f]"><ArrowDown className="h-4 w-4" /> Back to top</a>
             </div>
             <a href="mailto:info@agilentzw.com" className="block border border-[#dce6ec] bg-white p-6 transition hover:border-[#2b78b8]">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2b78b8]">Talk to our team</p>
               <p className="mt-3 text-lg font-semibold">Planning an import?</p>
               <p className="mt-2 text-sm text-[#61788a]">Start with the cargo, origin and route.</p>
-              <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#245f8f]">info@agilentzw.com <ArrowRight className="h-4 w-4" /></span>
+              <span className="link-next mt-5">info@agilentzw.com <ChevronsRight aria-hidden="true" /></span>
             </a>
           </aside>
         </div>

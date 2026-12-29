@@ -8,7 +8,7 @@
     "The ritual is familiar. A queue forms at Beitbridge. Trucks stack up on the approach roads. Drivers lose hours, delivery commitments start slipping, and operators begin calculating the cost of immobile equipment. Then comes the second queue: statements explaining why the problem belongs somewhere else.",
     "South Africa’s Border Management Authority (BMA) has publicly attributed delays to constraints on the Zimbabwean side, including limited parking capacity, abnormal-load vehicles occupying bays and slower clearing-agent throughput. Zimbabwean-side constraints, in turn, sit within a wider sequence of processing, release and receiving capacity. In December 2025, BMA Northern Region Commander Ntakuseni Lambani described the mechanism plainly: when Zimbabwe cannot receive more trucks because parking is full, movement is stopped; trucks then accumulate on South Africa’s N1. [1]",
     "The exchange itself is evidence: each participant describes a local constraint, while the system converts those constraints into a corridor-wide queue. The queue drains, attention moves elsewhere, and the architecture remains unchanged.",
-    "This is the Beitbridge blame trap: blame acts as a pressure-release valve. It offers a satisfying explanation and gives institutions a defensible position, but it does not redesign the sequence that generated the delay. Retrospective fault-finding asks, “Who caused this?” Operational diagnosis asks, “At which point did the system lose the ability to absorb variation—and what change would prevent the queue from forming again?”",
+    "This is the Beitbridge blame trap: blame acts as a pressure-release valve. It offers a satisfying explanation and gives institutions a defensible position, but it does not redesign the sequence that generated the delay. Retrospective fault-finding asks, “Who caused this?” Operational diagnosis asks, “At which point did the system lose the ability to absorb variation, and what change would prevent the queue from forming again?”",
     "For Zimbabwe freight operators and corridor managers, the second question is worth money. The first usually produces another statement."
   ],
   "readTime": "13 minute read",
@@ -69,7 +69,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The queue can form at any node, while its visible location may be upstream of the true constraint. A line of trucks on the N1 is an observation, not a diagnosis. The formation point is where incoming work persistently exceeds effective capacity and consumes the available buffer—at a payment counter, documentation exception, receiving yard, inspection resource or cross-border intake mismatch."
+          "text": "The queue can form at any node, while its visible location may be upstream of the true constraint. A line of trucks on the N1 is an observation, not a diagnosis. The formation point is where incoming work persistently exceeds effective capacity and consumes the available buffer, whether at a payment counter, documentation exception, receiving yard, inspection resource or cross-border intake mismatch."
         }
       ]
     },
@@ -166,7 +166,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The commercially useful question at Beitbridge is therefore not who caused the queue last time. It is where the next queue will form—and what rule, buffer or hand-off can be changed before it does."
+          "text": "The commercially useful question at Beitbridge is therefore not who caused the queue last time. It is where the next queue will form, and what rule, buffer or hand-off can be changed before it does."
         }
       ]
     },
@@ -181,10 +181,10 @@
         {
           "type": "ordered",
           "items": [
-            "SABC News — High traffic at Beitbridge as BMA processes surge of travelers (16 December 2025): https://www.sabcnews.com/sabcnews/high-traffic-at-beitbridge-as-bma-processes-surge-of-travelers/",
-            "ZimLive — Drivers face travel delays at Beitbridge in peak Christmas traffic (December 2025): https://www.zimlive.com/drivers-face-travel-delays-at-beitbridge-in-peak-christmas-traffic/",
-            "Meyer and Van Rensburg — Quantifying the Financial and Economic Cost of Cross-Border Land Post-Queuing: A South African Road Freight Corridor Perspective (SATC 2026): https://www.researchgate.net/publication/408720512_QUANTIFYING_THE_FINANCIAL_AND_ECONOMIC_COST_OF_CROSS-BORDER_LAND_POST-QUEUING_A_SOUTH_AFRICAN_ROAD_FREIGHT_CORRIDOR_PERSPECTIVE",
-            "The Herald — Beitbridge Border Post sets regional benchmark with US$300 million upgrade (7 August 2025): https://www.heraldonline.co.zw/beitbridge-border-post-sets-regional-benchmark-with-us300-million-upgrade/"
+            "SABC News, High traffic at Beitbridge as BMA processes surge of travelers (16 December 2025): https://www.sabcnews.com/sabcnews/high-traffic-at-beitbridge-as-bma-processes-surge-of-travelers/",
+            "ZimLive, Drivers face travel delays at Beitbridge in peak Christmas traffic (December 2025): https://www.zimlive.com/drivers-face-travel-delays-at-beitbridge-in-peak-christmas-traffic/",
+            "Meyer and Van Rensburg, Quantifying the Financial and Economic Cost of Cross-Border Land Post-Queuing: A South African Road Freight Corridor Perspective (SATC 2026): https://www.researchgate.net/publication/408720512_QUANTIFYING_THE_FINANCIAL_AND_ECONOMIC_COST_OF_CROSS-BORDER_LAND_POST-QUEUING_A_SOUTH_AFRICAN_ROAD_FREIGHT_CORRIDOR_PERSPECTIVE",
+            "The Herald, Beitbridge Border Post sets regional benchmark with US$300 million upgrade (7 August 2025): https://www.heraldonline.co.zw/beitbridge-border-post-sets-regional-benchmark-with-us300-million-upgrade/"
           ]
         }
       ]

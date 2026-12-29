@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Clock3 } from "lucide-react";
+import { ArrowLeft, ChevronsRight, Clock3 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import article from "@/content/customs-act-article.json";
@@ -99,7 +99,7 @@ export default function CustomsActArticlePage() {
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2b78b8]">Talk to our team</p>
               <p className="mt-3 text-lg font-semibold">Planning an import?</p>
               <p className="mt-2 text-sm text-[#61788a]">Resolve the important questions before cargo moves.</p>
-              <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#245f8f]">Contact Agilent Freight <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
+              <span className="link-next mt-5">Contact Agilent Freight <ChevronsRight aria-hidden="true" /></span>
             </Link>
           </aside>
         </div>

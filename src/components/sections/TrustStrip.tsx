@@ -4,10 +4,10 @@ import { motion } from "framer-motion";
 import { MapPin, ArrowLeftRight, Truck, Link2 } from "lucide-react";
 
 const metrics = [
-  { icon: MapPin, title: "Regional Coverage", subtitle: "Southern Africa & Beyond" },
-  { icon: ArrowLeftRight, title: "Cross Border Operations", subtitle: "Seamless Corridor Management" },
-  { icon: Truck, title: "Air, Ocean & Road", subtitle: "Multi-Modal Solutions" },
-  { icon: Link2, title: "End-to-End Logistics", subtitle: "Complete Supply Chain Control" },
+  { icon: MapPin, title: "Regional coverage", subtitle: "Southern Africa & beyond" },
+  { icon: ArrowLeftRight, title: "Cross-border operations", subtitle: "Seamless corridor management" },
+  { icon: Truck, title: "Air, ocean and road", subtitle: "Multi-modal solutions" },
+  { icon: Link2, title: "End-to-end logistics", subtitle: "Complete supply chain control" },
 ];
 
 const containerVariants = {
@@ -29,33 +29,28 @@ const itemVariants = {
 
 export default function TrustStrip() {
   return (
-    <section className="relative w-full border-b border-neutral-200 bg-white">
+    <section className="relative w-full border-b border-[#DCE6EC] bg-white">
       <motion.div
-        className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-neutral-200 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4"
+        className="mx-auto grid max-w-7xl grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-60px" }}
       >
-        {metrics.map((metric, index) => {
+        {metrics.map((metric) => {
           const Icon = metric.icon;
           return (
             <motion.div
               key={metric.title}
               variants={itemVariants}
-              className="group relative flex items-start gap-4 px-6 py-8 transition-colors hover:bg-neutral-50 sm:px-8 lg:py-10"
+              className="flex items-start gap-4 border-t border-[#DCE6EC] px-6 py-5 first:border-t-0 sm:[&:nth-child(2)]:border-t-0 sm:even:border-l lg:border-l lg:border-t-0 lg:py-6 lg:first:border-l-0"
             >
-              {index < metrics.length - 1 && (
-                <div className="absolute right-0 top-1/2 hidden h-12 w-px -translate-y-1/2 bg-neutral-200 lg:block" />
-              )}
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-neutral-200 text-neutral-500 transition-all group-hover:border-neutral-300 group-hover:text-neutral-900">
-                <Icon className="h-4 w-4" />
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <h3 className="text-xs font-semibold text-black tracking-wide uppercase">
+              <Icon className="h-[26px] w-[26px] shrink-0 text-[#2B78B8]" strokeWidth={1.5} aria-hidden="true" />
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <h3 className="text-base font-semibold leading-snug text-foreground">
                   {metric.title}
                 </h3>
-                <p className="text-xs text-neutral-500">{metric.subtitle}</p>
+                <p className="text-sm text-[#526c7e]">{metric.subtitle}</p>
               </div>
             </motion.div>
           );

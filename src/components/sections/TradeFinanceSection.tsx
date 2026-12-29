@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, ArrowRight } from "lucide-react";
+import SectionHeading from "@/components/SectionHeading";
+import { Check, ChevronsRight } from "lucide-react";
 
 const features = [
   "Import financing with cargo collateralization",
@@ -42,30 +43,16 @@ const dashboardVariants = {
 
 export default function TradeFinanceSection() {
   return (
-    <section className="bg-white py-24 lg:py-32">
+    <section id="trade-finance" className="bg-white py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
-          className="mb-16 max-w-3xl"
-        >
-          <span className="mb-4 inline-block text-sm font-semibold uppercase tracking-widest text-neutral-500">
-            Trade Finance
-          </span>
-          <h2 className="font-heading text-4xl font-bold text-black md:text-5xl lg:text-6xl">
-            Capital That Moves With Your Cargo
-          </h2>
-          <p className="mt-4 text-lg text-neutral-600">
-            Cargo-backed trade finance that turns supply chain velocity into
-            working capital.
-          </p>
-        </motion.div>
+        <SectionHeading
+          eyebrow="Trade finance"
+          title="Capital That Moves With Your Cargo"
+          description="Cargo-backed trade finance that turns supply chain velocity into working capital."
+        />
 
         {/* Two-column layout */}
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           {/* Left column - text */}
           <motion.div
             variants={containerVariants}
@@ -75,7 +62,7 @@ export default function TradeFinanceSection() {
           >
             <motion.p
               variants={itemVariants}
-              className="mb-8 text-lg leading-relaxed text-slate-700"
+              className="mb-8 text-lg leading-relaxed text-[#526c7e]"
             >
               Trade shouldn&apos;t wait for cash flow. Our integrated trade
               finance solutions bridge the gap between shipment and settlement,
@@ -89,10 +76,8 @@ export default function TradeFinanceSection() {
                   variants={itemVariants}
                   className="flex items-start gap-3"
                 >
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-black">
-                    <Check className="h-4 w-4 text-white" strokeWidth={2.5} />
-                  </span>
-                  <span className="text-base text-slate-700">{feature}</span>
+                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#2B78B8]" strokeWidth={2} aria-hidden="true" />
+                  <span className="text-base text-[#526c7e]">{feature}</span>
                 </motion.li>
               ))}
             </ul>
@@ -104,85 +89,80 @@ export default function TradeFinanceSection() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
-            className="relative"
+            className="relative min-w-0"
           >
-            <div className="overflow-hidden rounded-2xl bg-neutral-50 shadow-2xl shadow-neutral-200/50 ring-1 ring-neutral-200">
+            <div className="overflow-hidden rounded border border-[#DCE6EC] bg-[#F4F8FB]">
               {/* Dashboard header */}
-              <div className="flex items-center justify-between border-b border-neutral-200 px-6 py-4">
-                <div className="flex items-center gap-2">
-                  <div className="h-3 w-3 rounded-full bg-red-500" />
-                  <div className="h-3 w-3 rounded-full bg-amber-500" />
-                  <div className="h-3 w-3 rounded-full bg-emerald-500" />
-                </div>
-                <span className="text-xs font-medium uppercase tracking-wider text-neutral-500">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCE6EC] px-4 py-4 sm:px-6">
+                <span className="text-sm font-semibold text-foreground">
                   Agilent Trade Finance
                 </span>
-                <div className="h-2 w-16 rounded-full bg-neutral-300" />
+                <span className="text-xs text-[#526c7e]">Illustrative example</span>
               </div>
 
-              <div className="p-6">
+              <div className="p-4 sm:p-6">
                 {/* Trade flow diagram */}
-                <div className="mb-6 rounded-xl bg-white p-4">
-                  <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-neutral-500">
-                    Trade Flow
+                <div className="mb-6 rounded bg-white p-4">
+                  <p className="mb-3 text-sm font-semibold text-[#526c7e]">
+                    Trade flow
                   </p>
                   <div className="flex items-center justify-between">
                     <div className="text-center">
-                      <div className="mx-auto mb-1.5 flex h-9 w-9 items-center justify-center rounded-lg bg-neutral-100">
-                        <span className="text-xs font-bold text-black">
+                      <div className="mx-auto mb-1.5 flex h-9 w-9 items-center justify-center rounded bg-[#EAF3FA]">
+                        <span className="text-xs font-bold text-foreground">
                           S
                         </span>
                       </div>
-                      <span className="text-xs text-neutral-600">Supplier</span>
+                      <span className="text-xs text-[#526c7e]">Supplier</span>
                     </div>
                     <div className="mx-2 flex flex-1 items-center gap-1">
-                      <div className="h-px flex-1 bg-neutral-300" />
-                      <ArrowRight className="h-3.5 w-3.5 text-neutral-400" />
-                      <div className="h-px flex-1 bg-neutral-300" />
+                      <div className="h-px flex-1 bg-[#DCE6EC]" />
+                      <ChevronsRight className="h-4 w-4 text-[#2B78B8]" aria-hidden="true" />
+                      <div className="h-px flex-1 bg-[#DCE6EC]" />
                     </div>
                     <div className="text-center">
-                      <div className="mx-auto mb-1.5 flex h-9 w-9 items-center justify-center rounded-lg bg-neutral-200 ring-1 ring-neutral-300">
-                        <span className="text-xs font-bold text-black">
+                      <div className="mx-auto mb-1.5 flex h-9 w-9 items-center justify-center rounded bg-[#EAF3FA] ring-1 ring-[#2B78B8]/40">
+                        <span className="text-xs font-bold text-foreground">
                           A
                         </span>
                       </div>
-                      <span className="text-xs text-neutral-600">Agilent</span>
+                      <span className="text-xs text-[#526c7e]">Agilent</span>
                     </div>
                     <div className="mx-2 flex flex-1 items-center gap-1">
-                      <div className="h-px flex-1 bg-neutral-300" />
-                      <ArrowRight className="h-3.5 w-3.5 text-neutral-400" />
-                      <div className="h-px flex-1 bg-neutral-300" />
+                      <div className="h-px flex-1 bg-[#DCE6EC]" />
+                      <ChevronsRight className="h-4 w-4 text-[#2B78B8]" aria-hidden="true" />
+                      <div className="h-px flex-1 bg-[#DCE6EC]" />
                     </div>
                     <div className="text-center">
-                      <div className="mx-auto mb-1.5 flex h-9 w-9 items-center justify-center rounded-lg bg-neutral-100">
-                        <span className="text-xs font-bold text-black">
+                      <div className="mx-auto mb-1.5 flex h-9 w-9 items-center justify-center rounded bg-[#EAF3FA]">
+                        <span className="text-xs font-bold text-foreground">
                           B
                         </span>
                       </div>
-                      <span className="text-xs text-neutral-600">Buyer</span>
+                      <span className="text-xs text-[#526c7e]">Buyer</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Finance metrics */}
                 <div className="mb-6 grid grid-cols-3 gap-3">
-                  <div className="rounded-lg bg-white p-3 shadow-sm border border-neutral-100">
-                    <p className="text-[10px] uppercase tracking-wider text-neutral-500">
-                      Approved Limit
+                  <div className="rounded bg-white p-2 sm:p-3 border border-[#DCE6EC]">
+                    <p className="text-[11px] text-[#526c7e]">
+                      Approved limit
                     </p>
-                    <p className="mt-1 text-lg font-bold text-black">$2.5M</p>
+                    <p className="mt-1 text-lg font-bold text-foreground">$2.5M</p>
                   </div>
-                  <div className="rounded-lg bg-white p-3 shadow-sm border border-neutral-100">
-                    <p className="text-[10px] uppercase tracking-wider text-neutral-500">
-                      Active Facilities
+                  <div className="rounded bg-white p-2 sm:p-3 border border-[#DCE6EC]">
+                    <p className="text-[11px] text-[#526c7e]">
+                      Active facilities
                     </p>
-                    <p className="mt-1 text-lg font-bold text-black">12</p>
+                    <p className="mt-1 text-lg font-bold text-foreground">12</p>
                   </div>
-                  <div className="rounded-lg bg-white p-3 shadow-sm border border-neutral-100">
-                    <p className="text-[10px] uppercase tracking-wider text-neutral-500">
-                      Avg Processing
+                  <div className="rounded bg-white p-2 sm:p-3 border border-[#DCE6EC]">
+                    <p className="text-[11px] text-[#526c7e]">
+                      Avg processing
                     </p>
-                    <p className="mt-1 text-lg font-bold text-neutral-700">
+                    <p className="mt-1 text-lg font-bold text-[#245F8F]">
                       48hrs
                     </p>
                   </div>
@@ -191,25 +171,19 @@ export default function TradeFinanceSection() {
                 {/* Bar chart */}
                 <div className="mb-6">
                   <div className="mb-3 flex items-center justify-between">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
-                      Trade Volume (Q1-Q4)
+                    <p className="text-sm font-semibold text-[#526c7e]">
+                      Trade volume (Q1-Q4)
                     </p>
-                    <div className="flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                      <span className="text-[10px] text-neutral-500">
-                        Active
-                      </span>
-                    </div>
                   </div>
                   <div className="flex items-end gap-3">
                     {[
-                      { label: "Q1", value: 42, color: "bg-navy-700" },
-                      { label: "Q2", value: 58, color: "bg-navy-600" },
-                      { label: "Q3", value: 76, color: "bg-lime" },
-                      { label: "Q4", value: 92, color: "bg-black" },
+                      { label: "Q1", value: 42, color: "bg-[#9CC3E2]" },
+                      { label: "Q2", value: 58, color: "bg-[#6AA3D0]" },
+                      { label: "Q3", value: 76, color: "bg-[#2B78B8]" },
+                      { label: "Q4", value: 92, color: "bg-[#245F8F]" },
                     ].map((bar) => (
                       <div key={bar.label} className="flex flex-1 flex-col items-center gap-1.5">
-                        <div className="w-full rounded-t-sm bg-neutral-200">
+                        <div className="w-full">
                           <motion.div
                             initial={{ height: 0 }}
                             whileInView={{ height: `${bar.value * 0.8}px` }}
@@ -219,10 +193,10 @@ export default function TradeFinanceSection() {
                               delay: 0.6,
                               ease: [0.25, 0.1, 0.25, 1] as const,
                             }}
-                            className={`w-full rounded-t-sm ${bar.color}`}
+                            className={`w-full ${bar.color}`}
                           />
                         </div>
-                        <span className="text-[10px] text-neutral-500">
+                        <span className="text-[11px] text-[#526c7e]">
                           {bar.label}
                         </span>
                       </div>
@@ -231,32 +205,31 @@ export default function TradeFinanceSection() {
                 </div>
 
                 {/* Active trades status */}
-                <div className="rounded-lg bg-white p-3 shadow-sm border border-neutral-100">
-                  <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-neutral-500">
-                    Active Trades
+                <div className="rounded bg-white p-2 sm:p-3 border border-[#DCE6EC]">
+                  <p className="mb-2 text-sm font-semibold text-[#526c7e]">
+                    Active trades
                   </p>
                   <div className="space-y-2">
                     {[
-                      { id: "TF-2024-0892", desc: "Pharma Import — RSA", amt: "$450K" },
-                      { id: "TF-2024-0891", desc: "Mining Equipment — DRC", amt: "$1.2M" },
-                      { id: "TF-2024-0890", desc: "Agri Export — Zambia", amt: "$280K" },
+                      { id: "TF-2024-0892", desc: "Pharma Import, RSA", amt: "$450K" },
+                      { id: "TF-2024-0891", desc: "Mining Equipment, DRC", amt: "$1.2M" },
+                      { id: "TF-2024-0890", desc: "Agri Export, Zambia", amt: "$280K" },
                     ].map((trade) => (
                       <div
                         key={trade.id}
-                        className="flex items-center justify-between rounded-md px-2 py-1.5 hover:bg-neutral-50"
+                        className="flex items-center justify-between rounded px-2 py-1.5 hover:bg-[#F4F8FB]"
                       >
                         <div className="flex items-center gap-2.5">
-                          <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.5)]" />
                           <div>
-                            <p className="text-xs font-medium text-black">
+                            <p className="text-xs font-medium text-foreground">
                               {trade.id}
                             </p>
-                            <p className="text-[10px] text-neutral-500">
+                            <p className="text-[11px] text-[#526c7e]">
                               {trade.desc}
                             </p>
                           </div>
                         </div>
-                        <span className="text-xs font-semibold text-neutral-700">
+                        <span className="text-xs font-semibold text-[#245F8F]">
                           {trade.amt}
                         </span>
                       </div>
@@ -265,10 +238,6 @@ export default function TradeFinanceSection() {
                 </div>
               </div>
             </div>
-
-            {/* Decorative glow */}
-            <div className="pointer-events-none absolute -right-8 -top-8 h-48 w-48 rounded-full bg-black/5 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-8 -left-8 h-48 w-48 rounded-full bg-black/5 blur-3xl" />
           </motion.div>
         </div>
       </div>

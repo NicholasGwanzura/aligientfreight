@@ -1,14 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   Phone,
   Mail,
   MapPin,
-  Globe,
-  MessageSquare,
-  Share2,
 } from "lucide-react";
+import { ADDRESS, MAP_LINK } from "@/lib/contact";
 
 const footerLinks = {
   services: [
@@ -27,119 +26,98 @@ const footerLinks = {
     "Walvis Bay Corridor",
     "Dar es Salaam Corridor",
   ],
-  company: [
-    { label: "About Us", href: "/#about" },
-    { label: "Services", href: "/#services" },
-    { label: "Industries", href: "/#industries" },
-    { label: "Insights", href: "/blog" },
-    { label: "Contact", href: "/#contact" },
-  ],
 };
+
+// Mobile and landline lead; the grid fills the first column, then the second.
+const phones = [
+  ["+263 78 930 1172", "+263789301172"],
+  ["+263 24 231 3707", "+263242313707"],
+  ["+263 79 023 7002", "+263790237002"],
+  ["+263 79 023 7004", "+263790237004"],
+  ["+263 78 477 9835", "+263784779835"],
+  ["+263 8644 041 973", "+2638644041973"],
+  ["+263 8644 041 974", "+2638644041974"],
+  ["+263 8644 041 975", "+2638644041975"],
+];
+
+const headingClass = "mb-4 font-heading text-[15px] font-semibold text-white";
+const linkClass = "text-sm text-[#C9DAE7] underline-offset-4 hover:text-white hover:underline";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#2B78B8] text-white border-t border-white/20">
+    <footer className="on-accent bg-[#173B5A] text-white">
       {/* Main footer */}
-      <div className="max-w-7xl mx-auto px-6 py-16 lg:py-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
+      <div className="max-w-7xl mx-auto px-6 py-14 lg:py-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.1fr_0.9fr_0.9fr_1.6fr] lg:gap-8">
           {/* Brand */}
-          <div className="lg:col-span-4">
-            <div className="inline-flex items-center gap-3 mb-6">
-              <Image
-                src="/agilient-freight-logo.svg"
-                alt="Agilent Freight"
-                className="h-11 w-auto text-[#245F8F]"
-                width={220}
-                height={54}
-              />
-            </div>
-            <p className="text-white/80 text-sm leading-relaxed mb-6 max-w-sm">
+          <div>
+            <Image
+              src="/agilient-freight-logo.svg"
+              alt="Agilent Freight"
+              className="-ml-[9px] mb-4 h-11 w-auto"
+              width={220}
+              height={54}
+            />
+            <p className="max-w-sm text-sm leading-relaxed text-[#C9DAE7]">
               The Corridor Managers. Delivering intelligent freight forwarding,
               corridor management, and trade logistics solutions across Southern
               Africa and global trade routes.
             </p>
-            <div className="flex items-center gap-3">
-              {[
-                { icon: Globe },
-                { icon: MessageSquare },
-                { icon: Share2 },
-              ].map((social, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="w-10 h-10 border border-white/25 flex items-center justify-center transition-colors hover:border-white/50 hover:bg-white/10"
-                >
-                  <social.icon className="w-4 h-4 text-white/80" />
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Services */}
-          <div className="lg:col-span-3">
-            <h4 className="font-heading font-medium text-[10px] tracking-[0.2em] uppercase mb-6 text-white/60">
-              Services
-            </h4>
-            <ul className="space-y-3">
+          <div>
+            <h4 className={headingClass}>Services</h4>
+            <ul className="space-y-2">
               {footerLinks.services.map((service) => (
                 <li key={service}>
-                  <span className="text-white/80 text-sm hover:text-white transition-colors cursor-default">
+                  <Link href="/#services" className={linkClass}>
                     {service}
-                  </span>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Corridors */}
-          <div className="lg:col-span-3">
-            <h4 className="font-heading font-medium text-[10px] tracking-[0.2em] uppercase mb-6 text-white/60">
-              Trade Corridors
-            </h4>
-            <ul className="space-y-3">
+          <div>
+            <h4 className={headingClass}>Trade corridors</h4>
+            <ul className="space-y-2">
               {footerLinks.corridors.map((corridor) => (
                 <li key={corridor}>
-                  <span className="text-white/80 text-sm hover:text-white transition-colors cursor-default">
+                  <Link href="/#corridors" className={linkClass}>
                     {corridor}
-                  </span>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Contact */}
-          <div className="lg:col-span-2">
-            <h4 className="font-heading font-medium text-[10px] tracking-[0.2em] uppercase mb-6 text-white/60">
-              Contact
-            </h4>
+          <div>
+            <h4 className={headingClass}>Contact</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-white/60 mt-0.5 shrink-0" />
-                <span className="text-white/80 text-sm">3 Dale Road Marlborough, Harare, Zimbabwe</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-white/60 shrink-0" />
-                <a href="tel:+263789301172" className="text-white/80 text-sm hover:text-white transition-colors">
-                  +263 78 930 1172
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-white/60 shrink-0" />
-                <a href="tel:+263242313707" className="text-white/80 text-sm hover:text-white transition-colors">
-                  +263 24 231 3707
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C9DAE7]" aria-hidden="true" />
+                <a href={MAP_LINK} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  {ADDRESS}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <Phone className="w-4 h-4 text-white/60 shrink-0 mt-0.5" />
-                <div className="flex flex-col gap-1">
-                  <a href="tel:+263790237002" className="text-white/80 text-sm hover:text-white transition-colors">+263 79 023 7002</a>
-                  <a href="tel:+263790237004" className="text-white/80 text-sm hover:text-white transition-colors">+263 79 023 7004</a>
-                  <a href="tel:+263784779835" className="text-white/80 text-sm hover:text-white transition-colors">+263 78 477 9835</a>
-                </div>
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#C9DAE7]" aria-hidden="true" />
+                <ul className="grid gap-x-4 gap-y-1.5 tabular-nums min-[360px]:grid-flow-col min-[360px]:grid-rows-4">
+                  {phones.map(([label, number]) => (
+                    <li key={number} className="whitespace-nowrap">
+                      <a href={`tel:${number}`} className={linkClass}>
+                        {label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </li>
-              <li className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-white/60 shrink-0" />
-                <a href="mailto:info@agilentzw.com" className="text-white/80 text-sm hover:text-white transition-colors">
+              <li className="flex items-start gap-3">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#C9DAE7]" aria-hidden="true" />
+                <a href="mailto:info@agilentzw.com" className={linkClass}>
                   info@agilentzw.com
                 </a>
               </li>
@@ -148,25 +126,23 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom bar */}
+      {/* Bottom bar: padding keeps it clear of the floating WhatsApp button */}
       <div className="border-t border-white/20">
-        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-white/60 text-xs tracking-wide">
+        <div className="max-w-7xl mx-auto flex flex-col items-center gap-4 px-6 pb-24 pt-6 md:flex-row md:flex-wrap md:justify-between md:pb-6 md:pr-24 min-[1440px]:pr-6">
+          <p className="text-center text-[13px] text-[#C9DAE7] md:text-left">
             &copy; {new Date().getFullYear()} Agilent Freight. All rights reserved.
-            {" • "}
-            Developed by{" "}
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            <Link href="/privacy" className="text-[13px] text-[#C9DAE7] underline-offset-4 hover:text-white hover:underline">Privacy Policy</Link>
+            <Link href="/terms" className="text-[13px] text-[#C9DAE7] underline-offset-4 hover:text-white hover:underline">Terms of Service</Link>
             <a
               href="https://spiritusglobal.tech"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/80 hover:text-white transition-colors font-medium underline"
+              className="whitespace-nowrap rounded-full border border-white/30 px-4 py-2 text-[13px] text-white transition-colors hover:bg-white hover:text-[#173B5A]"
             >
-              Spiritus
+              Developed by <span className="font-semibold">Spiritus</span>
             </a>
-          </p>
-          <div className="flex items-center gap-6">
-            <a href="/privacy" className="text-white/60 text-xs hover:text-white transition-colors">Privacy Policy</a>
-            <a href="/terms" className="text-white/60 text-xs hover:text-white transition-colors">Terms of Service</a>
           </div>
         </div>
       </div>

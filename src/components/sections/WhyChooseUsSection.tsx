@@ -1,63 +1,46 @@
 "use client";
 
 import { motion } from "framer-motion";
+import SectionHeading from "@/components/SectionHeading";
 import Image from "next/image";
-import {
-  Award,
-  GitBranch,
-  ShieldCheck,
-  Zap,
-  Globe,
-  PackageCheck,
-  Landmark,
-  Clock,
-} from "lucide-react";
 
 const features = [
   {
-    icon: Award,
     title: "Industry Experience",
     description:
       "Deep expertise navigating African trade regulations, border protocols, and corridor dynamics.",
   },
   {
-    icon: GitBranch,
     title: "Corridor Intelligence",
     description:
       "Real-time corridor monitoring with predictive delay forecasting and alternative routing.",
   },
   {
-    icon: ShieldCheck,
     title: "End-to-End Accountability",
     description:
       "Single point of accountability from origin to destination. No finger-pointing.",
   },
   {
-    icon: Zap,
     title: "Proactive Operations",
     description:
       "We solve problems before they reach your inbox. Exception management, not exception reporting.",
   },
   {
-    icon: Globe,
     title: "Regional Network",
     description:
       "Partnerships across 15+ countries with deep local expertise and relationships.",
   },
   {
-    icon: PackageCheck,
     title: "Specialized Cargo Expertise",
     description:
       "From pharmaceuticals to mining equipment, we understand cargo-specific requirements.",
   },
   {
-    icon: Landmark,
     title: "Trade Finance Integration",
     description:
       "Finance and logistics in one ecosystem. Reduced friction, faster cash conversion.",
   },
   {
-    icon: Clock,
     title: "Operational Reliability",
     description:
       "99.2% on-time performance backed by SLA commitments and real-time visibility.",
@@ -86,40 +69,29 @@ const cardVariants = {
 
 export default function WhyChooseUsSection() {
   return (
-    <section className="bg-white py-24 lg:py-32">
+    <section className="bg-white py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-6">
         {/* Header and Image Split */}
-        <div className="mb-16 flex flex-col lg:flex-row gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
-            className="lg:w-1/2"
-          >
-            <span className="mb-4 inline-block text-sm font-semibold uppercase tracking-widest text-neutral-500">
-              Why Agilent
-            </span>
-            <h2 className="font-heading text-4xl font-bold text-black md:text-5xl">
-              Built for Africa&apos;s Logistics Complexity
-            </h2>
-            <p className="mt-4 text-lg text-neutral-600 max-w-lg">
-              We don&apos;t just understand African logistics. We&apos;ve
-              engineered solutions specifically for its challenges.
-            </p>
-          </motion.div>
+        <div className="mb-10 lg:mb-12 flex flex-col lg:flex-row gap-10 lg:gap-12 items-center">
+          <SectionHeading
+            eyebrow="Why Agilent"
+            title="Built for Africa's Logistics Complexity"
+            description="We don't just understand African logistics. We've engineered solutions specifically for its challenges."
+            className="mb-0 lg:mb-0 lg:w-1/2"
+          />
 
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-            className="lg:w-1/2 w-full relative h-[300px] lg:h-[400px] rounded-2xl overflow-hidden shadow-xl shadow-neutral-200/50"
+            className="lg:w-1/2 w-full relative h-[300px] lg:h-[400px] rounded overflow-hidden"
           >
             <Image
-              src="/images/warehouse_interior.png"
+              src="/images/warehouse_interior.webp"
               alt="High-tech Logistics Warehouse"
               fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
           </motion.div>
@@ -131,35 +103,19 @@ export default function WhyChooseUsSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
         >
-          {features.map((feature) => {
-            const Icon = feature.icon;
-            return (
-              <motion.div
-                key={feature.title}
-                variants={cardVariants}
-                whileHover={{
-                  y: -4,
-                  transition: { duration: 0.3, ease: [0.25, 0.1, 0.25, 1] as const },
-                }}
-                className="group rounded-2xl border border-neutral-200 bg-neutral-50 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#2B78B8]/40 hover:shadow-xl hover:shadow-[#2B78B8]/10"
-              >
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white border border-neutral-200 shadow-sm">
-                  <Icon
-                    className="h-6 w-6 text-neutral-600"
-                    strokeWidth={1.5}
-                  />
-                </div>
-                <h3 className="mb-2 font-heading text-lg font-semibold text-black">
-                  {feature.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-neutral-500">
-                  {feature.description}
-                </p>
-              </motion.div>
-            );
-          })}
+          {features.map((feature) => (
+            <motion.div key={feature.title} variants={cardVariants}>
+              <div className="mb-4 h-0.5 w-7 bg-[#2B78B8]" aria-hidden="true" />
+              <h3 className="mb-2 font-heading text-lg font-semibold text-foreground">
+                {feature.title}
+              </h3>
+              <p className="text-[15px] leading-[1.55] text-[#526c7e]">
+                {feature.description}
+              </p>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
     </section>

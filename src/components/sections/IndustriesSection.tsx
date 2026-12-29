@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import SectionHeading from "@/components/SectionHeading";
 import {
   Pickaxe,
   Sprout,
@@ -85,53 +86,36 @@ const cardVariants = {
 
 export default function IndustriesSection() {
   return (
-    <section id="industries" className="bg-neutral-50 py-24 lg:py-32">
+    <section id="industries" className="bg-white py-16 lg:py-24">
       <div className="max-w-7xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <span className="inline-block text-neutral-500 text-sm font-semibold tracking-[0.2em] uppercase mb-4">
-            INDUSTRIES SERVED
-          </span>
-          <h2 className="text-4xl md:text-5xl font-heading font-bold text-black mb-6">
-            Sector-Specific Logistics Intelligence
-          </h2>
-          <p className="text-neutral-600 text-lg max-w-2xl mx-auto">
-            Every industry has unique cargo requirements. We&apos;ve built
-            specialized capabilities for Africa&apos;s key sectors.
-          </p>
-        </motion.div>
+        <SectionHeading
+          eyebrow="Industries served"
+          title="Sector-Specific Logistics Intelligence"
+          description="Every industry has unique cargo requirements. We've built specialized capabilities for Africa's key sectors."
+        />
 
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-2 xl:grid-cols-4"
         >
           {industries.map((industry) => (
             <motion.div
               key={industry.title}
               variants={cardVariants}
-              whileHover={{
-                y: -6,
-                boxShadow: "0 25px 50px -12px rgba(7, 27, 42, 0.15)",
-              }}
-              className="bg-white rounded-2xl p-6 border border-neutral-200 hover:-translate-y-1 hover:border-[#2B78B8]/40 transition-all cursor-default shadow-sm hover:shadow-xl hover:shadow-[#2B78B8]/10"
+              className="flex gap-4 border-t border-[#DCE6EC] pt-5"
             >
-              <div className="w-14 h-14 bg-neutral-100 rounded-xl flex items-center justify-center mb-5">
-                <industry.icon className="w-7 h-7 text-neutral-600" />
+              <industry.icon className="h-[26px] w-[26px] shrink-0 text-[#2B78B8]" strokeWidth={1.5} aria-hidden="true" />
+              <div className="min-w-0">
+                <h3 className="mb-1 font-heading text-lg font-semibold text-foreground">
+                  {industry.title}
+                </h3>
+                <p className="text-[15px] leading-[1.55] text-[#526c7e]">
+                  {industry.description}
+                </p>
               </div>
-              <h3 className="text-black font-heading font-semibold text-lg mb-2">
-                {industry.title}
-              </h3>
-              <p className="text-neutral-500 text-sm leading-relaxed">
-                {industry.description}
-              </p>
             </motion.div>
           ))}
         </motion.div>
